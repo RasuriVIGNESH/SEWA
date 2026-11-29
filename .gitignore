@@ -32,6 +32,10 @@ frontend-new/node_modules
 frontend-new/.env
 frontend-new/dist/
 
+model-training/output
+model-training/Dataset.csv
+model-training/output/*
+
 
 .idea
 
