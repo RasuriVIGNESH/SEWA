@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sewa-postgres
+    environment:
+      POSTGRES_DB: sewa
+      POSTGRES_USER: sewa
+      POSTGRES_PASSWORD: sewa
+    ports:
+      - "5432:5432"
+    volumes:
+      - sewa-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sewa -d sewa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  hapi-fhir:
+    image: hapiproject/hapi:v7.0.3
+    container_name: sewa-hapi-fhir
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  sewa-postgres-data:

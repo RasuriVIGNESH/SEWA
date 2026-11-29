@@ -7,7 +7,7 @@ SEWA-backend/target/
 SEWA-backend/.env
 
 # Maven wrapper jar
-SEWA-backend/.mvn/wrapper/maven-wrapper.jar
+SEWA-backend/.mvn/*
 
 # Allow nested target folders if needed
 !SEWA-backend/src/main/**/target/
@@ -33,28 +33,5 @@ frontend-new/.env
 frontend-new/dist/
 
 
-# =========================
-# PYTHON SIMULATOR
-# =========================
-
-ICU vitals simulater/.idea/
-ICU vitals simulater/.venv/
-ICU vitals simulater/data/Dataset.csv
-
-# Optional Python ignores
-ICU vitals simulater/__pycache__/
-ICU vitals simulater/*.pyc
-
-
-# =========================
-# GENERAL
-# =========================
-
-.DS_Store
-Thumbs.db
-
 .idea
-MLservice/app/data/
-MLservice/.env
-MLservice/.venv
-MLservice/.idea
+

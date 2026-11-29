@@ -1,0 +1,16 @@
+import { AlertCircle, LoaderCircle } from 'lucide-react';
+
+export function Button({ children, variant = 'primary', className = '', type = 'button', ...props }) { return <button type={type} className={`button button--${variant} ${className}`} {...props}>{children}</button>; }
+export function Panel({ title, action, children, className = '' }) { return <section className={`panel ${className}`}>{(title || action) && <div className="panel__header">{title && <h2>{title}</h2>}{action}</div>}{children}</section>; }
+export function LoadingState({ label = 'Loading data…' }) { return <div className="state state--loading" role="status"><LoaderCircle size={18} className="spin" /> <span>{label}</span></div>; }
+export function ErrorState({ error, onRetry }) {
+  const message = error?.status === 400 ? (error.message || 'Please check the submitted information.') : error?.status === 401 ? 'Your session has expired. Please sign in again.' : error?.status === 403 ? 'You do not have permission to view this information.' : error?.status === 404 ? 'The requested resource was not found.' : error?.status === 409 ? 'This data conflicts with another record. Refresh and try again.' : error?.status === 503 ? (error.message || 'The service is temporarily unavailable.') : (error?.message || 'The request could not be completed.');
+  return <div className="state state--error" role="alert"><AlertCircle size={18} /><span>{message}{error?.correlationId && <small className="error-correlation">Reference: {error.correlationId}</small>}</span>{onRetry && <button className="text-button" onClick={onRetry}>Try again</button>}</div>;
+}
+export function EmptyState({ title, detail }) { return <div className="empty-state"><span className="empty-state__mark">—</span><strong>{title}</strong>{detail && <span>{detail}</span>}</div>; }
+export function StatusBadge({ children, tone = 'neutral' }) { return <span className={`badge badge--${tone}`}><span className="badge__dot" />{children}</span>; }
+export function Field({ label, error, ...props }) { return <label className="field"><span>{label}</span><input {...props} aria-invalid={Boolean(error)} />{error && <small className="field__error">{error}</small>}</label>; }
+export function fieldError(error, key) { const errors = error?.fieldErrors || {}; const value = errors[key] ?? errors[key.charAt(0).toUpperCase() + key.slice(1)]; return Array.isArray(value) ? value.join(', ') : value || ''; }
+export function PageHeading({ eyebrow, title, description, action }) { return <div className="page-heading"><div>{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h1>{title}</h1>{description && <p>{description}</p>}</div>{action}</div>; }
+export function ClinicalDisclaimer() { return <p className="disclaimer">Clinical decision support only. This estimated score is not a diagnosis or a calibrated probability.</p>; }
+export function Pagination({ page, totalPages, onChange }) { const last = Math.max(totalPages - 1, 0); return <div className="pagination"><span>Page {totalPages ? page + 1 : 0} of {totalPages}</span><div><Button variant="secondary" disabled={page <= 0} onClick={() => onChange(page - 1)}>Previous</Button><Button variant="secondary" disabled={page >= last} onClick={() => onChange(page + 1)}>Next</Button></div></div>; }

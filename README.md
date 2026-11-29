@@ -139,7 +139,7 @@ Confirm that the required infrastructure containers are healthy before starting 
 Open the backend directory:
 
 ```bash
-cd sewa-backend
+cd backend
 ```
 
 Use the build tool and wrapper that are actually present in this directory. For Maven projects, the command is usually:
